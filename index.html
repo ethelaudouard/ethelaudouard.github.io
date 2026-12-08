@@ -661,7 +661,7 @@ const PROJECTS = [
     ],
     skills:["concept","branding","packaging","direction artistique","fabrication","vidéo"],
     results:"Un collier, son coffret numéroté, une série de scans et un reel.",
-    cover:"img/barilla/cover.jpg", gallery:["img/barilla/penne-argent.jpg","img/barilla/cuisine.jpg","img/barilla/placard.jpg","img/barilla/patron.jpg","img/barilla/scan.jpg","img/barilla/vrac.jpg","img/barilla/fonte.jpg","img/barilla/laser.jpg"] },
+    cover:"img/barilla/cover.jpg", thumb:"img/barilla/penne-argent.jpg", gallery:["img/barilla/penne-argent.jpg","img/barilla/cuisine.jpg","img/barilla/placard.jpg","img/barilla/patron.jpg","img/barilla/scan.jpg","img/barilla/vrac.jpg","img/barilla/fonte.jpg","img/barilla/laser.jpg"] },
 ];
 
 const TODO = '<span class="todo">à compléter depuis la présentation</span>';
@@ -683,7 +683,7 @@ const grid=document.getElementById("grid"), list=document.getElementById("list")
 document.getElementById("count").textContent="("+pad(PROJECTS.length-1)+")";
 grid.innerHTML = PROJECTS.map((p,i)=>`
   <a class="tile" href="#${p.id}">
-    <div class="media">${visual(p,p.cover,pad(i))}</div>
+    <div class="media">${visual(p,p.thumb||p.cover,pad(i))}</div>
     <div class="cap mono"><b>${p.short}</b><span>${p.tags.slice(0,2).join(" · ")}</span></div>
   </a>`).join("");
 list.innerHTML = PROJECTS.map((p,i)=>`
@@ -698,7 +698,7 @@ list.innerHTML = PROJECTS.map((p,i)=>`
 const strips=document.getElementById("strips");
 strips.innerHTML = PROJECTS.map((p,i)=>`
   <a class="strip${i===0?" on":""}${p.cover?" has-img":""}" href="#${p.id}" style="${vars(p)}">
-    <div class="media">${visual(p,p.cover,pad(i))}</div>
+    <div class="media">${visual(p,p.thumb||p.cover,pad(i))}</div>
     <span class="lab"><b>${p.short}</b><span class="mono">${p.tags[0]}, ${p.cadre}</span></span>
   </a>`).join("");
 function openStrip(s){ if(!s||s.classList.contains("on")) return; strips.querySelectorAll(".strip.on").forEach(x=>x.classList.remove("on")); s.classList.add("on"); }
@@ -718,7 +718,7 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   list.addEventListener("mouseover",e=>{
     const r=e.target.closest(".row"); if(!r) return;
     const i=+r.dataset.i, p=PROJECTS[i];
-    peek.innerHTML=visual(p,p.cover,pad(i)); peek.classList.add("on");
+    peek.innerHTML=visual(p,p.thumb||p.cover,pad(i)); peek.classList.add("on");
   });
   list.addEventListener("mouseleave",()=>peek.classList.remove("on"));
   list.addEventListener("mousemove",e=>{
