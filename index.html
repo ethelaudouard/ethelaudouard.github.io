@@ -239,6 +239,9 @@ dd{margin:0}
 .chap-end{margin-top:clamp(40px,5vw,70px)}
 .chap-end button{border-bottom:1px solid currentColor}
 .chap-end button:hover{color:var(--dot)}
+.pintro{margin-top:clamp(28px,3.5vw,48px);max-width:62ch;margin-left:auto;display:grid;gap:14px;font-size:clamp(17px,1.4vw,19px);line-height:1.5}
+.pintro p{margin:0}
+.pintro p:last-child{font-weight:500}
 .pquote{margin:clamp(48px,6vw,90px) 0 0;font-size:clamp(30px,5vw,76px);font-weight:500;letter-spacing:-.055em;line-height:.95;max-width:18ch;text-wrap:balance}
 .roles{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:52ch}
 .roles b{font-weight:600}
@@ -649,11 +652,13 @@ const PROJECTS = [
   { id:"barilla", short:"Barilla", title:"Barilla, Collana", color:"#B83A43",
     tags:["branding","concept / rédac","DA"], cadre:"Projet personnel", year:"", team:"", tools:"",
     type:"Branding, objet de marque",
-    lede:"Un collier de penne en métal, vendu dans un coffret aux codes Barilla : la pâte quitte l'assiette pour devenir un bijou de marque.",
+    lede:"Le plus quotidien de nos objets, enfin traité comme un bijou.",
+    intro:["Il y a un paquet de penne Barilla dans à peu près tous les placards. Bleu, rangé entre le riz et la sauce tomate, il est tellement là qu'on ne le voit plus. Perec appelait ça l'infra-ordinaire : ce qui nous entoure tous les jours et dont on ne dit jamais rien.",
+           "Collana part de ce constat. Si la penne est l'objet le plus partagé de nos intérieurs, elle mérite mieux qu'une passoire. On la coule en métal, on la numérote, on la couche dans un écrin. Sa forme ne bouge pas d'un millimètre, c'est notre regard qui change. La valeur d'un objet tient moins à ce qu'il est qu'à la place qu'on lui donne.",
+           "Et puis on a tous, un jour, enfilé des pâtes sur un fil. Collana, c'est la version qui ne finit pas au fond d'un tiroir."],
     quote:"« Barilla, more than just pasta. »",
     reel:{src:"img/barilla/reel.mp4", poster:"img/barilla/reel-poster.jpg", caption:"Collier de pâtes, qui ne rouille pas."},
     galRatio:"2/3",
-    brief:"Faire consommer les pâtes autrement : nul besoin de les cuire ni de les déguster, il suffit de les porter. Par son matériau, la valeur de l'objet change, et avec elle la valeur qu'on lui attribue.",
     role:[
       ["Concept.","Détourner l'objet le plus quotidien de la marque : la penne devient un bijou, en métal, qui ne rouille pas."],
       ["Branding & packaging.","« Collana n. », un coffret qui reprend le paquet Barilla, avec un sticker attitré et numéroté."],
@@ -760,6 +765,7 @@ function renderProject(i){
     </aside>
   </div>
   ${p.quote ? `<blockquote class="pquote">${p.quote}</blockquote>` : ""}
+  ${p.intro ? `<div class="pintro">${p.intro.map(t=>`<p>${t}</p>`).join("")}</div>` : ""}
   ${p.video ? `<div class="pvideo pvideo-embed">
       <iframe src="https://www.youtube-nocookie.com/embed/${p.video.url.split("/").pop()}?rel=0" title="${p.video.label}" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>` : ""}
@@ -768,7 +774,7 @@ function renderProject(i){
       <video src="${p.reel.src}" poster="${p.reel.poster}" autoplay muted loop playsinline controls></video>
     </div>` : ""}
   <div class="ptext">
-    <div><h3 class="mono">le brief</h3><p>${val(p.brief)}</p></div>
+    ${p.brief ? `<div><h3 class="mono">le brief</h3><p>${p.brief}</p></div>` : ""}
     <div><h3 class="mono">mon rôle &amp; missions</h3>${Array.isArray(p.role) ? `<ul class="roles">${p.role.map(r=>`<li><b>${r[0]}</b> ${r[1]}</li>`).join("")}</ul>` : `<p>${val(p.role)}</p>`}
       <div class="skills">${(p.skills.length?p.skills:p.tags).map(s=>`<span>${s}</span>`).join("")}</div></div>
     <div><h3 class="mono">résultats &amp; livrables</h3><p>${val(p.results)}</p></div>
